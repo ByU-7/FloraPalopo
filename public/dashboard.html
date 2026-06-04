@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id" style="scroll-behavior: smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Toko Flora Palopo</title>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dashboard-body">
+    <!-- Mobile Header -->
+    <div class="mobile-dashboard-header" id="mobile-dash-header">
+      <h2 class="logo">🌿 Flora<span>Palopo</span></h2>
+      <button class="hamburger" id="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="logo">🌿 Flora<span>Palopo</span></h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li>
+          <a href="index.html">
+            <i class="bx bx-home-alt"></i>
+            <span>Kembali ke Toko</span>
+          </a>
+        </li>
+        <li>
+          <a href="dashboard.html" class="active">
+            <i class="bx bx-data"></i>
+            <span>Kelola Stok</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" id="nav-pesanan-link" class="">
+            <i class="bx bx-receipt"></i>
+            <span>Pesanan Masuk</span>
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="setting-item admin-setting-item">
+          <span class="admin-setting-label"
+            ><i class="bx bx-moon"></i> Mode Gelap</span
+          >
+          <label class="toggle-switch">
+            <input type="checkbox" id="dark-mode-toggle-admin" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="admin-profile">
+          <div class="admin-avatar">
+            <i class="bx bxs-user"></i>
+          </div>
+          <div class="admin-info">
+            <p>Admin Flora</p>
+            <small>v2.0 Modern</small>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dash-header">
+        <div>
+          <h1>Dashboard Penjual</h1>
+          <p class="subtitle">
+            Kelola inventaris dan katalog tanaman Anda dengan mudah.
+          </p>
+        </div>
+      </header>
+
+      <!-- Section: Kelola Stok -->
+      <div id="section-stok">
+        <div class="dash-grid">
+          <!-- Form Tambah Produk -->
+          <section class="card form-card">
+            <div class="card-header">
+              <h3><i class="bx bx-plus-circle"></i> Tambah Koleksi Baru</h3>
+            </div>
+            <form id="form-tambah">
+              <input type="hidden" id="edit-id" />
+              <div class="form-group">
+                <label for="nama">Nama Tanaman</label>
+                <input
+                  type="text"
+                  id="nama"
+                  placeholder="Contoh: Monstera Deliciosa"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="harga">Harga (Rp)</label>
+                  <div class="input-with-icon">
+                    <i>Rp</i>
+                    <input type="number" id="harga" placeholder="0" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="stok">Stok Tersedia</label>
+                  <input type="number" id="stok" placeholder="0" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="kategori">Kategori</label>
+                <select id="kategori">
+                  <option value="indoor">Indoor</option>
+                  <option value="outdoor">Outdoor</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Foto Tanaman</label>
+                <div class="upload-area" id="upload-area">
+                  <input
+                    type="file"
+                    id="gambar-file"
+                    accept="image/*"
+                    class="hidden"
+                  />
+                  <div class="upload-placeholder" id="upload-placeholder">
+                    <i class="bx bx-cloud-upload"></i>
+                    <p>Klik untuk unggah gambar</p>
+                    <small>Mendukung format JPG, PNG</small>
+                  </div>
+                  <img
+                    id="upload-preview"
+                    class="upload-preview hidden"
+                    alt="Preview"
+                  />
+                </div>
+                <input
+                  type="text"
+                  id="gambar"
+                  placeholder="Atau masukkan link gambar manual..."
+                  class="mt-2"
+                />
+              </div>
+
+              <!-- Preview Card -->
+              <div class="form-group">
+                <label>Preview Produk</label>
+                <div class="preview-card" id="preview-card">
+                  <div class="preview-img-container">
+                    <img
+                      id="preview-card-img"
+                      src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect fill='%23e5e7eb' width='200' height='200' rx='12'/><text x='100' y='108' text-anchor='middle' fill='%239ca3af' font-size='40'>🌿</text></svg>"
+                      alt="Preview"
+                    />
+                  </div>
+                  <div class="preview-info">
+                    <h4 id="preview-card-nama">Nama Tanaman</h4>
+                    <span class="preview-kategori" id="preview-card-kategori"
+                      >indoor</span
+                    >
+                    <p class="preview-harga" id="preview-card-harga">Rp 0</p>
+                    <p class="preview-stok" id="preview-card-stok">Stok: 0</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="deskripsi">Deskripsi Tanaman</label>
+                <textarea
+                  id="deskripsi"
+                  placeholder="Tuliskan deskripsi menarik..."
+                  required
+                  rows="4"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-save w-100 mt-3">
+                <i class="bx bx-save"></i> Simpan Produk
+              </button>
+            </form>
+          </section>
+
+          <!-- Tabel Inventaris -->
+          <section class="card table-card">
+            <div class="card-header">
+              <h3><i class="bx bx-list-ul"></i> Daftar Inventaris</h3>
+              <span class="badge-count" id="total-produk">0 Produk</span>
+            </div>
+            <!-- Skeleton Loader -->
+            <div class="skeleton-table" id="skeleton-loader">
+              <div class="skeleton-row">
+                <div class="skeleton-cell sk-img"></div>
+                <div class="skeleton-cell sk-text"></div>
+                <div class="skeleton-cell sk-short"></div>
+                <div class="skeleton-cell sk-short"></div>
+                <div class="skeleton-cell sk-action"></div>
+              </div>
+              <div class="skeleton-row">
+                <div class="skeleton-cell sk-img"></div>
+                <div class="skeleton-cell sk-text"></div>
+                <div class="skeleton-cell sk-short"></div>
+                <div class="skeleton-cell sk-short"></div>
+                <div class="skeleton-cell sk-action"></div>
+              </div>
+              <div class="skeleton-row">
+                <div class="skeleton-cell sk-img"></div>
+                <div class="skeleton-cell sk-text"></div>
+                <div class="skeleton-cell sk-short"></div>
+                <div class="skeleton-cell sk-short"></div>
+                <div class="skeleton-cell sk-action"></div>
+              </div>
+            </div>
+            <!-- Error State -->
+            <div class="state-error" id="error-state" style="display: none">
+              <i class="bx bx-error-circle"></i>
+              <h4>Gagal Memuat Data</h4>
+              <p>Terjadi kesalahan saat mengambil data dari server.</p>
+              <button class="btn-retry" onclick="location.reload()">
+                <i class="bx bx-refresh"></i> Coba Lagi
+              </button>
+            </div>
+            <!-- Empty State -->
+            <div class="state-empty" id="empty-state" style="display: none">
+              <i class="bx bx-leaf"></i>
+              <h4>Belum Ada Tanaman</h4>
+              <p>
+                Mulai tambahkan koleksi tanaman pertamamu melalui formulir di
+                samping.
+              </p>
+            </div>
+            <div
+              class="table-container"
+              id="table-container"
+              style="display: none"
+            >
+              <table id="tabel-stok">
+                <thead>
+                  <tr>
+                    <th>Info Tanaman</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Kategori</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Section: Pesanan Masuk -->
+      <div id="section-pesanan" style="display: none">
+        <section class="card">
+          <div class="card-header">
+            <h3><i class="bx bx-receipt"></i> Pesanan Masuk</h3>
+            <span class="badge-count" id="total-pesanan">0 Pesanan</span>
+          </div>
+          <div
+            class="dash-filters"
+            style="display: flex; gap: 10px; margin-bottom: 20px"
+          >
+            <input
+              type="text"
+              id="search-pesanan"
+              placeholder="Cari ID/Produk..."
+              class="status-select"
+              style="flex: 1"
+            />
+            <select id="filter-status-pesanan" class="status-select">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div class="state-empty" id="pesanan-empty">
+            <i class="bx bx-package"></i>
+            <h4>Belum Ada Pesanan</h4>
+            <p>Pesanan dari pembeli akan muncul di sini.</p>
+          </div>
+          <div
+            class="table-container"
+            id="pesanan-table-container"
+            style="display: none"
+          >
+            <table id="tabel-pesanan">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Produk</th>
+                  <th>Jumlah</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

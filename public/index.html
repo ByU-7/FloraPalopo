@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="id" style="scroll-behavior: smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Flora Palopo | Jual Beli Tanaman Hias</title>
+    <meta
+      name="description"
+      content="Toko Flora Palopo - Tempat terbaik untuk membeli tanaman hias segar, estetik, dan berkualitas tinggi di Palopo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="#" class="logo">🌿 Flora<span>Palopo</span></a>
+
+      <!-- Search bar  -->
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="🔍 Cari tanaman..." />
+      </div>
+
+      <!-- Navigasi desktop -->
+      <div class="nav-right">
+        <a href="#" class="nav-link">Beranda</a>
+        <a href="#katalog-section" class="nav-link">Katalog</a>
+        <a href="#" class="nav-link" id="nav-tentang-desktop">Tentang Kami</a>
+        <a href="#" class="nav-link" id="nav-pengaturan-desktop">
+          Pengaturan
+        </a>
+        <a href="#" class="nav-link" id="nav-pesanan-pembeli"
+          >📦 Pesanan Saya</a
+        >
+        <a href="dashboard.html" class="nav-link nav-penjual-link"
+          >📊 Penjual</a
+        >
+        <a href="#" class="cart-btn" id="open-cart">
+          🛒 <span id="cart-count" class="badge">0</span>
+        </a>
+      </div>
+
+      <!-- Tombol hamburger -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Menu mobile -->
+    <nav class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-items">
+        <a href="#" class="mobile-link">🏠 Beranda</a>
+        <a href="#katalog-section" class="mobile-link">📋 Katalog</a>
+        <a href="#" class="mobile-link" id="nav-tentang-mobile"
+          >ℹ️ Tentang Kami</a
+        >
+        <a href="#" class="mobile-link" id="nav-pengaturan-mobile">
+          Pengaturan
+        </a>
+        <a href="#" class="mobile-link" id="nav-pesanan-pembeli-mobile"
+          >📦 Pesanan Saya</a
+        >
+        <a href="dashboard.html" class="mobile-link">📊 Halaman Penjual</a>
+        <a href="#" class="mobile-link" id="open-cart-mobile">🛒 Keranjang</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Section 1: Hero -->
+      <section
+        class="hero-modern"
+        style="background-image: url(&quot;assets/hero-bg.jpeg&quot;)"
+      >
+        <div class="hero-content-modern">
+          <h1>Temukan Keindahan Hijau untuk Sudut Ruanganmu</h1>
+          <p>
+            Koleksi tanaman hias segar dan terawat, langsung dari kebun lokal ke
+            rumahmu.
+          </p>
+          <a href="#katalog-section" class="cta-btn-modern">Belanja Sekarang</a>
+        </div>
+      </section>
+
+      <!-- Floating Stats -->
+      <div class="floating-stats-wrapper reveal fade-in">
+        <div class="floating-stats">
+          <div class="stat-item">
+            <h3 class="stat-number">1,900+</h3>
+            <p class="stat-label">Happy Plant Lovers</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">8,000+</h3>
+            <p class="stat-label">Unique Green Beauties</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">520+</h3>
+            <p class="stat-label">Local Greenhouses</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Why Choose Us -->
+      <section class="features-section reveal slide-right">
+        <div class="section-title-modern">
+          <h2>Mengapa Memilih Kami?</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="bx bx-leaf"></i>
+            <h3>Kualitas Terjamin</h3>
+            <p>Tanaman segar dan sehat langsung dari petani lokal.</p>
+          </div>
+          <div class="feature-card">
+            <i class="bx bx-store"></i>
+            <h3>Harga Terjangkau</h3>
+            <p>Tanpa perantara, memberikan harga terbaik untuk Anda.</p>
+          </div>
+          <div class="feature-card">
+            <i class="bx bx-support"></i>
+            <h3>Layanan Ramah</h3>
+            <p>Siap membantu Anda memilih tanaman yang pas.</p>
+          </div>
+          <div class="feature-card">
+            <i class="bx bx-shield"></i>
+            <h3>Aman & Mudah</h3>
+            <p>Proses pemesanan dan pengiriman yang simpel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Promo Banners -->
+      <section class="promo-section reveal slide-left">
+        <div class="promo-grid">
+          <div
+            class="promo-card"
+            style="background-image: url(&quot;assets/promo-indoor.jpeg&quot;)"
+          >
+            <div class="promo-content">
+              <h3>Koleksi Indoor</h3>
+              <p>Segarkan meja kerjamu.</p>
+              <a href="#katalog-section" class="promo-btn" data-filter="indoor"
+                >Lihat Sekarang <i class="bx bx-right-arrow-alt"></i
+              ></a>
+            </div>
+          </div>
+          <div
+            class="promo-card"
+            style="background-image: url(&quot;assets/promo-outdoor.jpeg&quot;)"
+          >
+            <div class="promo-content">
+              <h3>Koleksi Outdoor</h3>
+              <p>Percantik halaman rumahmu.</p>
+              <a href="#katalog-section" class="promo-btn" data-filter="outdoor"
+                >Lihat Sekarang <i class="bx bx-right-arrow-alt"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Katalog Produk -->
+      <section class="katalog-section-modern" id="katalog-section">
+        <div class="section-title-modern">
+          <h2>Koleksi Favorit Kami</h2>
+          <div class="filter-kategori-modern">
+            <button class="filter-btn-modern active" data-kategori="semua">
+              Semua
+            </button>
+            <button class="filter-btn-modern" data-kategori="indoor">
+              Indoor
+            </button>
+            <button class="filter-btn-modern" data-kategori="outdoor">
+              Outdoor
+            </button>
+          </div>
+        </div>
+        <div class="katalog-grid-modern" id="katalog">
+          <!-- JS akan merender produk disini -->
+        </div>
+        <div
+          class="load-more-container"
+          id="load-more-container"
+          style="display: none"
+        >
+          <button class="load-more-btn" id="load-more-btn">
+            Tampilkan Lebih Banyak
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-modern">
+      <div class="footer-container">
+        <div class="footer-col">
+          <a href="#" class="footer-logo">🌿 Flora<span>Palopo</span></a>
+          <p>
+            Toko tanaman hias terbaik di Kota Palopo. Menyediakan koleksi segar
+            dan berkualitas tinggi langsung dari petani lokal.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Kategori</h3>
+          <a
+            href="#katalog-section"
+            class="footer-filter-link"
+            data-filter="indoor"
+            >Tanaman Indoor</a
+          >
+          <a
+            href="#katalog-section"
+            class="footer-filter-link"
+            data-filter="outdoor"
+            >Tanaman Outdoor</a
+          >
+        </div>
+        <div class="footer-col">
+          <h3>Tautan Berguna</h3>
+          <a href="dashboard.html">Halaman Penjual</a>
+          <a
+            href="#"
+            onclick="
+              document.getElementById('tentang-modal').classList.add('open')
+            "
+            >Tentang Kami</a
+          >
+          <a
+            href="#"
+            onclick="
+              document.getElementById('pengaturan-modal').classList.add('open')
+            "
+            >Pengaturan Tema</a
+          >
+        </div>
+        <div class="footer-col">
+          <h3>Kontak</h3>
+          <p>📍 Jl. Andi Djemma No. 123, Palopo</p>
+          <p>📞 +62 812 3456 7890</p>
+          <p>📧 info@florapalopo.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Toko Flora Palopo. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Modal Detail Produk -->
+    <div id="detail-modal" class="modal-overlay">
+      <div class="modal-content">
+        <span class="close-btn" onclick="tutupModal()">&times;</span>
+        <div class="modal-body">
+          <img id="modal-img" src="" alt="" />
+          <div class="modal-info">
+            <h2 id="modal-judul"></h2>
+            <div class="modal-badges">
+              <span
+                id="modal-kategori"
+                class="badge-pill badge-kategori"
+              ></span>
+              <span id="modal-stok" class="badge-pill badge-stok"></span>
+            </div>
+            <h3 id="modal-harga" class="harga"></h3>
+            <p id="modal-deskripsi"></p>
+            <div class="quantity-control">
+              <button id="modal-qty-minus">−</button>
+              <span id="modal-qty-value">1</span>
+              <button id="modal-qty-plus">+</button>
+            </div>
+            <div class="modal-actions">
+              <button id="modal-beli-btn" class="beli-btn">
+                <img
+                  src="assets/icon-cart.png"
+                  class="custom-icon-sm"
+                  alt="cart"
+                />
+                Tambah ke Keranjang
+              </button>
+              <button id="modal-beli-langsung-btn" class="beli-langsung-btn">
+                <img
+                  src="assets/icon-buy.png"
+                  class="custom-icon-sm"
+                  alt="buy"
+                />
+                Beli Langsung
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Keranjang -->
+    <div id="cart-overlay" class="cart-overlay">
+      <div class="cart-sidebar">
+        <div class="cart-header">
+          <h2>🛒 Keranjang Belanja</h2>
+          <span class="close-cart-btn" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items">
+          <p class="cart-empty">Keranjang masih kosong.</p>
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <strong>Total:</strong>
+            <strong id="cart-total-price">Rp 0</strong>
+          </div>
+          <button class="checkout-btn" id="cart-checkout-btn">
+            Checkout Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Tentang Kami -->
+    <div id="tentang-modal" class="modal-overlay">
+      <div class="modal-content modal-sm">
+        <span
+          class="close-btn"
+          onclick="
+            document.getElementById('tentang-modal').classList.remove('open')
+          "
+          >&times;</span
+        >
+        <h2 class="mb-15">🌿 Tentang Toko Flora Palopo</h2>
+        <p class="text-light lh-18 mb-15">
+          <strong>Toko Flora Palopo</strong> adalah toko tanaman hias terpercaya
+          yang berlokasi di Kota Palopo, Sulawesi Selatan. Kami menyediakan
+          berbagai jenis tanaman hias berkualitas tinggi.
+        </p>
+        <p class="text-light lh-18 mb-15">
+          Kami berkomitmen memberikan tanaman yang sehat, segar, dan estetik
+          dengan harga terjangkau.
+        </p>
+        <div class="info-box">
+          <p><strong>📍 Alamat:</strong> Jl. Andi Djemma No. 123, Palopo</p>
+          <p><strong>📞 Telepon:</strong> +62 812 3456 7890</p>
+          <p><strong>📧 Email:</strong> info@florapalopo.com</p>
+          <p><strong>⏰ Jam Buka:</strong> Senin - Sabtu, 08.00 - 17.00 WITA</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Pengaturan -->
+    <div id="pengaturan-modal" class="modal-overlay">
+      <div class="modal-content modal-sm">
+        <span
+          class="close-btn"
+          onclick="
+            document.getElementById('pengaturan-modal').classList.remove('open')
+          "
+          >&times;</span
+        >
+        <h2 class="mb-25">⚙ Pengaturan</h2>
+        <div class="setting-item">
+          <div>
+            <h4>Mode Tampilan</h4>
+            <p class="text-light font-sm">Ganti antara mode terang dan gelap</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Konfirmasi Kustom -->
+    <div id="confirm-modal" class="modal-overlay">
+      <div class="modal-content confirm-modal-content">
+        <i class="bx bx-question-mark confirm-icon"></i>
+        <h3 id="confirm-title">Konfirmasi</h3>
+        <p id="confirm-message">Apakah Anda yakin?</p>
+        <div class="confirm-actions">
+          <button id="btn-confirm-batal" class="btn-cancel">Batal</button>
+          <button id="btn-confirm-ya" class="btn-confirm">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Pesanan Saya -->
+    <div id="pesanan-saya-modal" class="modal-overlay">
+      <div class="modal-content modal-sm">
+        <span
+          class="close-btn"
+          onclick="
+            document
+              .getElementById('pesanan-saya-modal')
+              .classList.remove('open');
+            document.body.classList.remove('no-scroll');
+          "
+          >&times;</span
+        >
+        <h2>📦 Pesanan Saya</h2>
+        <div
+          id="pesanan-pembeli-list"
+          style="margin-top: 20px; max-height: 60vh; overflow-y: auto"
+        >
+          <!-- Render JS -->
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
