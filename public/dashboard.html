@@ -13,11 +13,26 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
   <body class="dashboard-body">
     <!-- Mobile Header -->
     <div class="mobile-dashboard-header" id="mobile-dash-header">
-      <h2 class="logo">🌿 Flora<span>Palopo</span></h2>
+      <h2 class="logo">
+        <svg class="logo-svg" viewBox="0 0 500 500" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 100,350 C 200,450 350,450 450,300" fill="none" stroke="var(--primary)" stroke-width="25" stroke-linecap="round" />
+          <text x="250" y="320" font-family="'Playfair Display', serif" font-size="220" font-weight="800" text-anchor="middle" fill="currentColor">FP</text>
+          <g transform="translate(380, 200)">
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(0)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(72)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(144)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(216)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(288)" />
+            <circle cx="0" cy="0" r="8" fill="#fbbf24" />
+          </g>
+        </svg>
+        <div class="logo-text">Flora<span>Palopo</span></div>
+      </h2>
       <button class="hamburger" id="sidebar-toggle">
         <span></span>
         <span></span>
@@ -27,46 +42,74 @@
 
     <!-- Sidebar Navigation -->
     <nav class="sidebar" id="sidebar">
+      <!-- Floating Edge Toggle -->
+      <button id="desktop-sidebar-toggle" class="floating-toggle-btn" title="Toggle Sidebar">
+        <i class="bx bx-chevron-left"></i>
+      </button>
+
       <div class="sidebar-header">
-        <h2 class="logo">🌿 Flora<span>Palopo</span></h2>
+        <h2 class="logo">
+          <svg class="logo-svg" viewBox="0 0 500 500" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 100,350 C 200,450 350,450 450,300" fill="none" stroke="var(--primary)" stroke-width="25" stroke-linecap="round" />
+            <text x="250" y="320" font-family="'Playfair Display', serif" font-size="220" font-weight="800" text-anchor="middle" fill="currentColor">FP</text>
+            <g transform="translate(380, 200)">
+              <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(0)" />
+              <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(72)" />
+              <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(144)" />
+              <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(216)" />
+              <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="8" fill="#fbbf24" />
+            </g>
+          </svg>
+          <div class="logo-text">Flora<span>Palopo</span></div>
+        </h2>
+        <button id="close-sidebar-btn" class="close-sidebar-btn" style="display: none;">
+          <i class="bx bx-x"></i>
+        </button>
       </div>
       <ul class="sidebar-menu">
         <li>
-          <a href="index.html">
-            <i class="bx bx-home-alt"></i>
-            <span>Kembali ke Toko</span>
+          <a href="#" id="nav-overview-link" class="active" data-tooltip="Dashboard">
+            <i class="bx bx-bar-chart-alt-2"></i>
+            <span>Dashboard</span>
           </a>
         </li>
         <li>
-          <a href="dashboard.html" class="active">
+          <a href="#" id="nav-stok-link" class="" data-tooltip="Kelola Stok">
             <i class="bx bx-data"></i>
             <span>Kelola Stok</span>
           </a>
         </li>
         <li>
-          <a href="#" id="nav-pesanan-link" class="">
+          <a href="#" id="nav-pesanan-link" class="" data-tooltip="Pesanan Masuk">
             <i class="bx bx-receipt"></i>
             <span>Pesanan Masuk</span>
           </a>
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div class="setting-item admin-setting-item">
-          <span class="admin-setting-label"
-            ><i class="bx bx-moon"></i> Mode Gelap</span
-          >
-          <label class="toggle-switch">
-            <input type="checkbox" id="dark-mode-toggle-admin" />
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
-        <div class="admin-profile">
+        <div class="profile-radial-menu">
+          <!-- Trigger Avatar -->
           <div class="admin-avatar">
             <i class="bx bxs-user"></i>
           </div>
-          <div class="admin-info">
-            <p>Admin Flora</p>
-            <small>v2.0 Modern</small>
+          
+          <!-- Radial Items -->
+          <div class="radial-items">
+            <button id="theme-toggle" class="radial-btn theme-btn" data-tooltip="Mode Gelap">
+              <div class="theme-celestial-wrapper" style="overflow: hidden; width: 100%; height: 100%; border-radius: 50%; position: relative;">
+                <div class="theme-celestial">
+                  <span class="sun">☀️</span>
+                  <span class="moon">🌙</span>
+                </div>
+              </div>
+            </button>
+            <a href="index.html" class="radial-btn" data-tooltip="Ke Toko">
+              <i class="bx bx-store"></i>
+            </a>
+            <button id="admin-logout-btn" class="radial-btn danger-btn" data-tooltip="Keluar">
+              <i class="bx bx-log-out"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -76,127 +119,89 @@
     <main class="main-content">
       <header class="dash-header">
         <div>
-          <h1>Dashboard Penjual</h1>
-          <p class="subtitle">
-            Kelola inventaris dan katalog tanaman Anda dengan mudah.
+          <h1 id="dash-title">Dashboard (Overview)</h1>
+          <p class="subtitle" id="dash-subtitle">
+            Ringkasan riwayat penjualan dan metrik utama toko Anda.
           </p>
         </div>
       </header>
 
-      <!-- Section: Kelola Stok -->
-      <div id="section-stok">
-        <div class="dash-grid">
-          <!-- Form Tambah Produk -->
-          <section class="card form-card">
-            <div class="card-header">
-              <h3><i class="bx bx-plus-circle"></i> Tambah Koleksi Baru</h3>
+      <!-- Section: Overview -->
+      <div id="section-overview">
+        <div class="overview-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(46, 125, 50, 0.1); color: var(--primary);">
+              <i class='bx bx-wallet'></i>
             </div>
-            <form id="form-tambah">
-              <input type="hidden" id="edit-id" />
-              <div class="form-group">
-                <label for="nama">Nama Tanaman</label>
-                <input
-                  type="text"
-                  id="nama"
-                  placeholder="Contoh: Monstera Deliciosa"
-                  required
-                />
-              </div>
+            <div class="stat-info">
+              <p>Total Pendapatan</p>
+              <h3 id="stat-pendapatan">Rp 0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+              <i class='bx bx-receipt'></i>
+            </div>
+            <div class="stat-info">
+              <p>Total Pesanan</p>
+              <h3 id="stat-pesanan">0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+              <i class='bx bx-leaf'></i>
+            </div>
+            <div class="stat-info">
+              <p>Tanaman Terjual</p>
+              <h3 id="stat-item">0</h3>
+            </div>
+          </div>
+        </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="harga">Harga (Rp)</label>
-                  <div class="input-with-icon">
-                    <i>Rp</i>
-                    <input type="number" id="harga" placeholder="0" required />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="stok">Stok Tersedia</label>
-                  <input type="number" id="stok" placeholder="0" required />
-                </div>
-              </div>
+        <div class="chart-card">
+          <div class="card-header">
+            <h3><i class='bx bx-line-chart'></i> Tren Jumlah Transaksi</h3>
+          </div>
+          <div class="chart-container" style="position: relative; height:300px; width:100%; padding: 15px;">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+      </div>
 
-              <div class="form-group">
-                <label for="kategori">Kategori</label>
-                <select id="kategori">
-                  <option value="indoor">Indoor</option>
-                  <option value="outdoor">Outdoor</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>Foto Tanaman</label>
-                <div class="upload-area" id="upload-area">
-                  <input
-                    type="file"
-                    id="gambar-file"
-                    accept="image/*"
-                    class="hidden"
-                  />
-                  <div class="upload-placeholder" id="upload-placeholder">
-                    <i class="bx bx-cloud-upload"></i>
-                    <p>Klik untuk unggah gambar</p>
-                    <small>Mendukung format JPG, PNG</small>
-                  </div>
-                  <img
-                    id="upload-preview"
-                    class="upload-preview hidden"
-                    alt="Preview"
-                  />
-                </div>
-                <input
-                  type="text"
-                  id="gambar"
-                  placeholder="Atau masukkan link gambar manual..."
-                  class="mt-2"
-                />
-              </div>
-
-              <!-- Preview Card -->
-              <div class="form-group">
-                <label>Preview Produk</label>
-                <div class="preview-card" id="preview-card">
-                  <div class="preview-img-container">
-                    <img
-                      id="preview-card-img"
-                      src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect fill='%23e5e7eb' width='200' height='200' rx='12'/><text x='100' y='108' text-anchor='middle' fill='%239ca3af' font-size='40'>🌿</text></svg>"
-                      alt="Preview"
-                    />
-                  </div>
-                  <div class="preview-info">
-                    <h4 id="preview-card-nama">Nama Tanaman</h4>
-                    <span class="preview-kategori" id="preview-card-kategori"
-                      >indoor</span
-                    >
-                    <p class="preview-harga" id="preview-card-harga">Rp 0</p>
-                    <p class="preview-stok" id="preview-card-stok">Stok: 0</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="deskripsi">Deskripsi Tanaman</label>
-                <textarea
-                  id="deskripsi"
-                  placeholder="Tuliskan deskripsi menarik..."
-                  required
-                  rows="4"
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn-save w-100 mt-3">
-                <i class="bx bx-save"></i> Simpan Produk
-              </button>
-            </form>
-          </section>
+      <!-- Section: Kelola Stok -->
+      <div id="section-stok" style="display: none;">
+        <div class="dash-list">
+          <!-- Form Tambah Produk -->
 
           <!-- Tabel Inventaris -->
           <section class="card table-card">
             <div class="card-header">
-              <h3><i class="bx bx-list-ul"></i> Daftar Inventaris</h3>
-              <span class="badge-count" id="total-produk">0 Produk</span>
+              <div>
+                <h3><i class="bx bx-list-ul"></i> Daftar Inventaris</h3>
+                <span class="badge-count" id="total-produk">0 Produk</span>
+              </div>
+              <button id="btn-tambah-baru" class="btn-primary">
+                <i class="bx bx-plus"></i> Tambah Baru
+              </button>
             </div>
+
+            <div class="table-controls">
+              <div class="search-box">
+                <i class="bx bx-search"></i>
+                <input
+                  type="text"
+                  id="search-inventory"
+                  placeholder="Cari nama tanaman..."
+                />
+                <i class="bx bx-x clear-search hidden" id="clear-search-inventory" title="Bersihkan Pencarian"></i>
+              </div>
+              <select id="filter-kategori">
+                <option value="semua">Semua Kategori</option>
+                <option value="indoor">Indoor</option>
+                <option value="outdoor">Outdoor</option>
+              </select>
+            </div>
+
             <!-- Skeleton Loader -->
             <div class="skeleton-table" id="skeleton-loader">
               <div class="skeleton-row">
@@ -222,7 +227,7 @@
               </div>
             </div>
             <!-- Error State -->
-            <div class="state-error" id="error-state" style="display: none">
+            <div class="state-error hidden" id="error-state">
               <i class="bx bx-error-circle"></i>
               <h4>Gagal Memuat Data</h4>
               <p>Terjadi kesalahan saat mengambil data dari server.</p>
@@ -231,7 +236,7 @@
               </button>
             </div>
             <!-- Empty State -->
-            <div class="state-empty" id="empty-state" style="display: none">
+            <div class="state-empty hidden" id="empty-state">
               <i class="bx bx-leaf"></i>
               <h4>Belum Ada Tanaman</h4>
               <p>
@@ -240,9 +245,8 @@
               </p>
             </div>
             <div
-              class="table-container"
+              class="table-container hidden"
               id="table-container"
-              style="display: none"
             >
               <table id="tabel-stok">
                 <thead>
@@ -262,23 +266,22 @@
       </div>
 
       <!-- Section: Pesanan Masuk -->
-      <div id="section-pesanan" style="display: none">
+      <div id="section-pesanan" style="display: none;">
         <section class="card">
           <div class="card-header">
             <h3><i class="bx bx-receipt"></i> Pesanan Masuk</h3>
             <span class="badge-count" id="total-pesanan">0 Pesanan</span>
           </div>
-          <div
-            class="dash-filters"
-            style="display: flex; gap: 10px; margin-bottom: 20px"
-          >
-            <input
-              type="text"
-              id="search-pesanan"
-              placeholder="Cari ID/Produk..."
-              class="status-select"
-              style="flex: 1"
-            />
+          <div class="dash-filters table-controls">
+            <div class="search-box">
+              <i class="bx bx-search"></i>
+              <input
+                type="text"
+                id="search-pesanan"
+                placeholder="Cari ID/Produk..."
+              />
+              <i class="bx bx-x clear-search hidden" id="clear-search-pesanan" title="Bersihkan Pencarian"></i>
+            </div>
             <select id="filter-status-pesanan" class="status-select">
               <option value="Semua">Semua Status</option>
               <option value="Menunggu">Menunggu</option>
@@ -292,14 +295,14 @@
             <p>Pesanan dari pembeli akan muncul di sini.</p>
           </div>
           <div
-            class="table-container"
+            class="table-container hidden"
             id="pesanan-table-container"
-            style="display: none"
           >
             <table id="tabel-pesanan">
               <thead>
                 <tr>
                   <th>ID</th>
+                  <th>Pembeli</th>
                   <th>Produk</th>
                   <th>Jumlah</th>
                   <th>Total</th>
@@ -313,6 +316,145 @@
         </section>
       </div>
     </main>
+
+    <!-- Modal Tambah/Edit Produk -->
+    <div id="modal-tambah" class="modal-overlay">
+      <div class="modal-content">
+        <span class="close-modal-btn" id="close-modal">&times;</span>
+        <div class="card form-card">
+          <div class="card-header">
+            <h3><i class="bx bx-plus-circle"></i> Tambah Koleksi Baru</h3>
+          </div>
+          <form id="form-tambah">
+            <input type="hidden" id="edit-id" />
+            <div class="form-grid">
+              <div class="form-kiri">
+                <div class="form-group">
+                  <label for="nama">Nama Tanaman</label>
+                  <input
+                    type="text"
+                    id="nama"
+                    placeholder="Contoh: Monstera Deliciosa"
+                    required
+                  />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="harga">Harga (Rp)</label>
+                    <div class="input-with-icon">
+                      <i>Rp</i>
+                      <input
+                        type="number"
+                        id="harga"
+                        placeholder="0"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="stok">Stok Tersedia</label>
+                    <input type="number" id="stok" placeholder="0" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="kategori">Kategori</label>
+                  <select id="kategori">
+                    <option value="indoor">Indoor</option>
+                    <option value="outdoor">Outdoor</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Foto Tanaman</label>
+                  <div class="upload-area" id="upload-area">
+                    <input
+                      type="file"
+                      id="gambar-file"
+                      accept="image/*"
+                      class="hidden"
+                    />
+                    <div class="upload-placeholder" id="upload-placeholder">
+                      <i class="bx bx-cloud-upload"></i>
+                      <p>Klik untuk unggah gambar</p>
+                      <small>Mendukung format JPG, PNG</small>
+                    </div>
+                    <img
+                      id="upload-preview"
+                      class="upload-preview hidden"
+                      alt="Preview"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    id="gambar"
+                    placeholder="Atau masukkan link gambar manual..."
+                    class="mt-2"
+                  />
+                </div>
+              </div>
+              <div class="form-kanan">
+                <!-- Preview Card -->
+                <div class="form-group">
+                  <label>Preview Produk</label>
+                  <div class="preview-card" id="preview-card">
+                    <div class="preview-img-container">
+                      <img
+                        id="preview-card-img"
+                        src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect fill='%23e5e7eb' width='200' height='200' rx='12'/><text x='100' y='108' text-anchor='middle' fill='%239ca3af' font-size='40'>🌿</text></svg>"
+                        alt="Preview"
+                      />
+                    </div>
+                    <div class="preview-info">
+                      <h4 id="preview-card-nama">Nama Tanaman</h4>
+                      <span class="preview-kategori" id="preview-card-kategori"
+                        >indoor</span
+                      >
+                      <p class="preview-harga" id="preview-card-harga">Rp 0</p>
+                      <p class="preview-stok" id="preview-card-stok">Stok: 0</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="deskripsi">Deskripsi Tanaman</label>
+                  <textarea
+                    id="deskripsi"
+                    placeholder="Tuliskan deskripsi menarik..."
+                    required
+                    rows="4"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-save w-100 mt-3">
+              <i class="bx bx-save"></i> Simpan Produk
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Logout Modal -->
+    <div id="logout-modal" class="modal-overlay">
+      <div class="modal-content modal-sm">
+        <div class="modal-header">
+          <div class="modal-icon warning">
+            <i class='bx bx-log-out'></i>
+          </div>
+          <h3>Konfirmasi Keluar</h3>
+        </div>
+        <div class="modal-body">
+          <p>Apakah Anda yakin ingin keluar dari akun Admin? Anda harus login kembali untuk mengakses panel ini.</p>
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-logout-btn" class="btn-cancel">Batal</button>
+          <button id="confirm-logout-btn" class="btn-confirm danger">Keluar</button>
+        </div>
+      </div>
+    </div>
 
     <script src="admin.js"></script>
   </body>
