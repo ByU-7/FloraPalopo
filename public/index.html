@@ -22,33 +22,70 @@
   </head>
   <body>
     <header class="navbar">
-      <a href="#" class="logo">🌿 Flora<span>Palopo</span></a>
+      <a href="#" class="logo">
+        <svg class="logo-svg" viewBox="0 0 500 500" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 100,350 C 200,450 350,450 450,300" fill="none" stroke="var(--primary)" stroke-width="25" stroke-linecap="round" />
+          <text x="250" y="320" font-family="'Playfair Display', serif" font-size="220" font-weight="800" text-anchor="middle" fill="currentColor">FP</text>
+          <g transform="translate(380, 200)">
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(0)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(72)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(144)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(216)" />
+            <path d="M0,-20 C15,-40 30,-20 0,0 C-30,-20 -15,-40 0,-20 Z" fill="var(--primary)" transform="rotate(288)" />
+            <circle cx="0" cy="0" r="8" fill="#fbbf24" />
+          </g>
+        </svg>
+        <div class="logo-text">Flora<span>Palopo</span></div>
+      </a>
 
       <!-- Search bar  -->
-      <div class="search-bar">
+      <div class="search-bar" style="position: relative;">
         <input type="text" id="search-input" placeholder="🔍 Cari tanaman..." />
+        <i class="bx bx-x clear-search hidden" id="clear-search-index" title="Bersihkan Pencarian"></i>
       </div>
 
       <!-- Navigasi desktop -->
       <div class="nav-right">
-        <a href="#" class="nav-link">Beranda</a>
-        <a href="#katalog-section" class="nav-link">Katalog</a>
-        <a href="#" class="nav-link" id="nav-tentang-desktop">Tentang Kami</a>
-        <a href="#" class="nav-link" id="nav-pengaturan-desktop">
-          Pengaturan
-        </a>
-        <a href="#" class="nav-link" id="nav-pesanan-pembeli"
-          >📦 Pesanan Saya</a
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#katalog" class="nav-link" id="nav-katalog-desktop">Katalog</a>
+        <a href="#tentang" class="nav-link" id="nav-tentang-desktop"
+          >Tentang Kami</a
         >
-        <a href="dashboard.html" class="nav-link nav-penjual-link"
-          >📊 Penjual</a
-        >
-        <a href="#" class="cart-btn" id="open-cart">
-          🛒 <span id="cart-count" class="badge">0</span>
-        </a>
+
+        <div class="nav-separator"></div>
+
+        <div class="action-buttons">
+          <div class="expand-group" id="expand-group-nav">
+            <button id="theme-toggle" class="expand-item item-theme">
+              <div class="btn-icon" style="overflow: hidden;">
+                <div class="theme-celestial">
+                  <span class="sun">☀️</span>
+                  <span class="moon">🌙</span>
+                </div>
+              </div>
+              <div class="btn-text">Tema</div>
+            </button>
+
+            <a href="#" class="expand-item item-cart trigger-open-cart" id="open-cart">
+              <div class="btn-icon">
+                🛒 <span id="cart-count" class="badge" style="position: absolute; top: -2px; right: -4px;">0</span>
+              </div>
+              <div class="btn-text">Keranjang</div>
+            </a>
+
+            <a href="login.html" class="expand-item item-login" id="login-item-expand">
+              <div class="btn-icon"><i class='bx bx-log-in'></i></div>
+              <div class="btn-text">Masuk</div>
+            </a>
+          </div>
+
+          <!-- Area Auth (hanya untuk Profil saat login) -->
+          <div id="auth-area" class="auth-area">
+          </div>
+        </div>
       </div>
 
-      <!-- Tombol hamburger -->
+      <!-- Hamburger -->
       <button class="hamburger" id="hamburger-btn" aria-label="Menu">
         <span></span>
         <span></span>
@@ -63,143 +100,249 @@
       <div class="mobile-menu-items">
         <a href="#" class="mobile-link">🏠 Beranda</a>
         <a href="#katalog-section" class="mobile-link">📋 Katalog</a>
-        <a href="#" class="mobile-link" id="nav-tentang-mobile"
-          >ℹ️ Tentang Kami</a
-        >
-        <a href="#" class="mobile-link" id="nav-pengaturan-mobile">
-          Pengaturan
-        </a>
-        <a href="#" class="mobile-link" id="nav-pesanan-pembeli-mobile"
-          >📦 Pesanan Saya</a
-        >
-        <a href="dashboard.html" class="mobile-link">📊 Halaman Penjual</a>
-        <a href="#" class="mobile-link" id="open-cart-mobile">🛒 Keranjang</a>
+        <a href="#tentang" class="mobile-link" id="nav-tentang-mobile">ℹ️ Tentang Kami</a>
+
+
+        <a href="#" class="mobile-link trigger-open-cart" id="open-cart-mobile">🛒 Keranjang</a>
+        <!-- Area Auth Mobile (diisi dinamis oleh JS) -->
+        <div id="auth-area-mobile" class="auth-area-mobile">
+          <a href="login.html" class="mobile-link">🔐 Masuk / Daftar</a>
+        </div>
       </div>
     </nav>
 
     <main>
-      <!-- Section 1: Hero -->
-      <section
-        class="hero-modern"
-        style="background-image: url(&quot;assets/hero-bg.jpeg&quot;)"
-      >
-        <div class="hero-content-modern">
-          <h1>Temukan Keindahan Hijau untuk Sudut Ruanganmu</h1>
-          <p>
-            Koleksi tanaman hias segar dan terawat, langsung dari kebun lokal ke
-            rumahmu.
-          </p>
-          <a href="#katalog-section" class="cta-btn-modern">Belanja Sekarang</a>
-        </div>
-      </section>
+      <div id="view-beranda" class="page-view active">
+        <!-- Section Hero -->
+        <section
+          class="hero-modern"
+        >
+          <div class="hero-content-modern">
+            <h1>Temukan Keindahan Hijau untuk Sudut Ruanganmu</h1>
+            <p>
+              Koleksi tanaman hias segar dan terawat, langsung dari kebun lokal
+              ke rumahmu.
+            </p>
+            <a href="#katalog-section" class="cta-btn-modern"
+              >Belanja Sekarang</a
+            >
+          </div>
+        </section>
 
-      <!-- Floating Stats -->
-      <div class="floating-stats-wrapper reveal fade-in">
-        <div class="floating-stats">
-          <div class="stat-item">
-            <h3 class="stat-number">1,900+</h3>
-            <p class="stat-label">Happy Plant Lovers</p>
-          </div>
-          <div class="stat-item">
-            <h3 class="stat-number">8,000+</h3>
-            <p class="stat-label">Unique Green Beauties</p>
-          </div>
-          <div class="stat-item">
-            <h3 class="stat-number">520+</h3>
-            <p class="stat-label">Local Greenhouses</p>
+        <!-- Floating Stats -->
+        <div class="floating-stats-wrapper">
+          <div class="floating-stats">
+            <div class="stat-item">
+              <h3 class="stat-number" data-target="1900">0+</h3>
+              <p class="stat-label">Happy Plant Lovers</p>
+            </div>
+            <div class="stat-item">
+              <h3 class="stat-number" data-target="8000">0+</h3>
+              <p class="stat-label">Unique Green Beauties</p>
+            </div>
+            <div class="stat-item">
+              <h3 class="stat-number" data-target="520">0+</h3>
+              <p class="stat-label">Local Greenhouses</p>
+            </div>
           </div>
         </div>
+
+        <!--  Section Mengapa Memilih Kami -->
+        <section class="features-section">
+          <div class="section-title-modern reveal fade-up">
+            <h2>Mengapa Memilih Kami?</h2>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card reveal zoom-in">
+              <i class="bx bx-leaf"></i>
+              <h3>Kualitas Terjamin</h3>
+              <p>Tanaman segar dan sehat langsung dari petani lokal.</p>
+            </div>
+            <div class="feature-card reveal zoom-in delay-100">
+              <i class="bx bx-store"></i>
+              <h3>Harga Terjangkau</h3>
+              <p>Tanpa perantara, memberikan harga terbaik untuk Anda.</p>
+            </div>
+            <div class="feature-card reveal zoom-in delay-200">
+              <i class="bx bx-support"></i>
+              <h3>Layanan Ramah</h3>
+              <p>Siap membantu Anda memilih tanaman yang pas.</p>
+            </div>
+            <div class="feature-card reveal zoom-in delay-300">
+              <i class="bx bx-shield"></i>
+              <h3>Aman & Mudah</h3>
+              <p>Proses pemesanan dan pengiriman yang simpel.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Testimoni -->
+        <section class="testimonials-section">
+          <div class="section-title-modern reveal fade-up">
+            <h2>Apa Kata Mereka?</h2>
+          </div>
+          <div class="testi-grid">
+            <div class="testi-card reveal slide-right">
+              <div class="testi-stars">★☆☆☆☆</div>
+              <p>
+                "Gak lengkap tanamannya.
+                Gak recomended, bintang 1."
+              </p>
+              <h4>- Bayu, Hater Jir</h4>
+            </div>
+            <div class="testi-card reveal slide-right delay-100">
+              <div class="testi-stars">★★★★★</div>
+              <p>
+                "Pelayanan mantap, adminnya sangat membantu merekomendasikan
+                tanaman yang pas buat pemula seperti saya."
+              </p>
+              <h4>- Siti, Ibu Rumah Tangga</h4>
+            </div>
+            <div class="testi-card reveal slide-right delay-200">
+              <div class="testi-stars">★★★★☆</div>
+              <p>
+                "Varian tanamannya lengkap banget, akhirnya nemu Aglonema yang
+                selama ini dicari."
+              </p>
+              <h4>- Rina, Pegawai Bank</h4>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Koleksi -->
+        <section class="promo-section">
+          <div class="promo-grid">
+            <div
+              class="promo-card reveal slide-left bg-promo-indoor"
+            >
+              <div class="promo-content">
+                <h3>Koleksi Indoor</h3>
+                <p>Segarkan meja kerjamu.</p>
+                <a
+                  href="#katalog-section"
+                  class="promo-btn"
+                  data-filter="indoor"
+                  >Lihat Sekarang <i class="bx bx-right-arrow-alt"></i
+                ></a>
+              </div>
+            </div>
+            <div
+              class="promo-card reveal slide-left delay-200 bg-promo-outdoor"
+            >
+              <div class="promo-content">
+                <h3>Koleksi Outdoor</h3>
+                <p>Percantik halaman rumahmu.</p>
+                <a
+                  href="#katalog-section"
+                  class="promo-btn"
+                  data-filter="outdoor"
+                  >Lihat Sekarang <i class="bx bx-right-arrow-alt"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Katalog Produk -->
+        <section class="katalog-section-modern" id="katalog-section">
+          <div class="section-title-modern">
+            <h2>Koleksi Favorit Kami</h2>
+            <div class="filter-kategori-modern">
+              <button class="filter-btn-modern active" data-kategori="semua">
+                Semua
+              </button>
+              <button class="filter-btn-modern" data-kategori="indoor">
+                Indoor
+              </button>
+              <button class="filter-btn-modern" data-kategori="outdoor">
+                Outdoor
+              </button>
+            </div>
+          </div>
+          <div class="katalog-grid-modern" id="katalog">
+            <!-- JS akan merender produk disini -->
+          </div>
+          <div
+            class="load-more-container hidden"
+            id="load-more-container"
+          >
+            <button class="load-more-btn" id="load-more-btn">
+              Tampilkan Lebih Banyak
+            </button>
+          </div>
+        </section>
+
+        <!-- Section Tentang Kami -->
+        <section class="tentang-spa" id="tentang-section">
+          <div class="tentang-header reveal fade-up">
+            <h2>KUNJUNGI KAMI</h2>
+            <div class="tentang-divider"></div>
+            <p>
+              Pusat koleksi tanaman dan ruang hijau untuk menemukan inspirasi
+              Anda.
+            </p>
+          </div>
+          <div class="tentang-banner reveal zoom-in delay-100"></div>
+          <div class="tentang-grid">
+            <div class="tentang-info">
+              <div class="info-card reveal slide-right">
+                <span class="info-icon">📍</span>
+                <div>
+                  <h4>Alamat Utama</h4>
+                  <p>Planet Mars, Milky Way. 09050704</p>
+                </div>
+              </div>
+              <div class="info-card reveal slide-right delay-100">
+                <span class="info-icon">🕒</span>
+                <div>
+                  <h4>Jam Operasional</h4>
+                  <p>
+                    Senin - Jumat: 23:59 - 00:00<br />Akhir Pekan: 00:00 - 00:01
+                  </p>
+                </div>
+              </div>
+              <div class="info-card reveal slide-right delay-200">
+                <span class="info-icon">✉️</span>
+                <div>
+                  <h4>Kontak & Layanan</h4>
+                  <p>
+                    Email: hello@florapalopo.id<br />Telepon: +1 0905070406
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="tentang-map reveal slide-left delay-400">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127672.63997034177!2d120.09637731215406!3d-2.994272183204908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d93e9ba8c894ad7%3A0x3030bfbcaf770b0!2sPalopo%2C%20South%20Sulawesi!5e0!3m2!1sen!2sid!4v1718296300000!5m2!1sen!2sid"
+                width="100%"
+                height="100%"
+                allowfullscreen=""
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </section>
       </div>
+    </main>
 
-      <!-- Section 2: Why Choose Us -->
-      <section class="features-section reveal slide-right">
-        <div class="section-title-modern">
-          <h2>Mengapa Memilih Kami?</h2>
-        </div>
-        <div class="features-grid">
-          <div class="feature-card">
-            <i class="bx bx-leaf"></i>
-            <h3>Kualitas Terjamin</h3>
-            <p>Tanaman segar dan sehat langsung dari petani lokal.</p>
-          </div>
-          <div class="feature-card">
-            <i class="bx bx-store"></i>
-            <h3>Harga Terjangkau</h3>
-            <p>Tanpa perantara, memberikan harga terbaik untuk Anda.</p>
-          </div>
-          <div class="feature-card">
-            <i class="bx bx-support"></i>
-            <h3>Layanan Ramah</h3>
-            <p>Siap membantu Anda memilih tanaman yang pas.</p>
-          </div>
-          <div class="feature-card">
-            <i class="bx bx-shield"></i>
-            <h3>Aman & Mudah</h3>
-            <p>Proses pemesanan dan pengiriman yang simpel.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Promo Banners -->
-      <section class="promo-section reveal slide-left">
-        <div class="promo-grid">
-          <div
-            class="promo-card"
-            style="background-image: url(&quot;assets/promo-indoor.jpeg&quot;)"
-          >
-            <div class="promo-content">
-              <h3>Koleksi Indoor</h3>
-              <p>Segarkan meja kerjamu.</p>
-              <a href="#katalog-section" class="promo-btn" data-filter="indoor"
-                >Lihat Sekarang <i class="bx bx-right-arrow-alt"></i
-              ></a>
-            </div>
-          </div>
-          <div
-            class="promo-card"
-            style="background-image: url(&quot;assets/promo-outdoor.jpeg&quot;)"
-          >
-            <div class="promo-content">
-              <h3>Koleksi Outdoor</h3>
-              <p>Percantik halaman rumahmu.</p>
-              <a href="#katalog-section" class="promo-btn" data-filter="outdoor"
-                >Lihat Sekarang <i class="bx bx-right-arrow-alt"></i
-              ></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Katalog Produk -->
-      <section class="katalog-section-modern" id="katalog-section">
-        <div class="section-title-modern">
-          <h2>Koleksi Favorit Kami</h2>
-          <div class="filter-kategori-modern">
-            <button class="filter-btn-modern active" data-kategori="semua">
-              Semua
-            </button>
-            <button class="filter-btn-modern" data-kategori="indoor">
-              Indoor
-            </button>
-            <button class="filter-btn-modern" data-kategori="outdoor">
-              Outdoor
-            </button>
-          </div>
-        </div>
-        <div class="katalog-grid-modern" id="katalog">
-          <!-- JS akan merender produk disini -->
+    <!-- Sidebar Pesanan Saya -->
+    <div id="pesanan-overlay" class="cart-overlay">
+      <div class="cart-sidebar pesanan-sidebar">
+        <div class="cart-header">
+          <h2>📦 Pesanan Saya</h2>
+          <span class="close-cart-btn" id="close-pesanan">&times;</span>
         </div>
         <div
-          class="load-more-container"
-          id="load-more-container"
-          style="display: none"
+          class="cart-items pesanan-list-container"
+          id="pesanan-pembeli-list-spa"
         >
-          <button class="load-more-btn" id="load-more-btn">
-            Tampilkan Lebih Banyak
-          </button>
+          <p>Memuat pesanan...</p>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
+
+
+    <!-- FOOTER -->
 
     <footer class="footer-modern">
       <div class="footer-container">
@@ -227,27 +370,17 @@
         </div>
         <div class="footer-col">
           <h3>Tautan Berguna</h3>
-          <a href="dashboard.html">Halaman Penjual</a>
-          <a
-            href="#"
-            onclick="
-              document.getElementById('tentang-modal').classList.add('open')
-            "
-            >Tentang Kami</a
-          >
-          <a
-            href="#"
-            onclick="
-              document.getElementById('pengaturan-modal').classList.add('open')
-            "
-            >Pengaturan Tema</a
-          >
+          <a href="#beranda">Beranda</a>
+          <a href="login.html" id="footer-login-link">Login</a>
+          <a href="#tentang-section">Tentang Kami</a>
+          <a href="#" id="footer-pesanan-btn" class="trigger-open-pesanan">Pesanan</a>
+          <a href="#" id="footer-open-cart" class="trigger-open-cart">Keranjang</a>
         </div>
         <div class="footer-col">
           <h3>Kontak</h3>
-          <p>📍 Jl. Andi Djemma No. 123, Palopo</p>
-          <p>📞 +62 812 3456 7890</p>
-          <p>📧 info@florapalopo.com</p>
+          <p>📍 Planet Mars, Milky Way. 09050704</p>
+          <p>📞 +1 0905070406</p>
+          <p>📧 hello@florapalopo.id</p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -322,91 +455,16 @@
       </div>
     </div>
 
-    <!-- Modal Tentang Kami -->
-    <div id="tentang-modal" class="modal-overlay">
-      <div class="modal-content modal-sm">
-        <span
-          class="close-btn"
-          onclick="
-            document.getElementById('tentang-modal').classList.remove('open')
-          "
-          >&times;</span
-        >
-        <h2 class="mb-15">🌿 Tentang Toko Flora Palopo</h2>
-        <p class="text-light lh-18 mb-15">
-          <strong>Toko Flora Palopo</strong> adalah toko tanaman hias terpercaya
-          yang berlokasi di Kota Palopo, Sulawesi Selatan. Kami menyediakan
-          berbagai jenis tanaman hias berkualitas tinggi.
-        </p>
-        <p class="text-light lh-18 mb-15">
-          Kami berkomitmen memberikan tanaman yang sehat, segar, dan estetik
-          dengan harga terjangkau.
-        </p>
-        <div class="info-box">
-          <p><strong>📍 Alamat:</strong> Jl. Andi Djemma No. 123, Palopo</p>
-          <p><strong>📞 Telepon:</strong> +62 812 3456 7890</p>
-          <p><strong>📧 Email:</strong> info@florapalopo.com</p>
-          <p><strong>⏰ Jam Buka:</strong> Senin - Sabtu, 08.00 - 17.00 WITA</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Pengaturan -->
-    <div id="pengaturan-modal" class="modal-overlay">
-      <div class="modal-content modal-sm">
-        <span
-          class="close-btn"
-          onclick="
-            document.getElementById('pengaturan-modal').classList.remove('open')
-          "
-          >&times;</span
-        >
-        <h2 class="mb-25">⚙ Pengaturan</h2>
-        <div class="setting-item">
-          <div>
-            <h4>Mode Tampilan</h4>
-            <p class="text-light font-sm">Ganti antara mode terang dan gelap</p>
-          </div>
-          <label class="toggle-switch">
-            <input type="checkbox" id="dark-mode-toggle" />
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
-      </div>
-    </div>
-
     <!-- Modal Konfirmasi Kustom -->
     <div id="confirm-modal" class="modal-overlay">
       <div class="modal-content confirm-modal-content">
-        <i class="bx bx-question-mark confirm-icon"></i>
+        <i id="confirm-icon-bx" class="bx bx-question-mark confirm-icon" style="display: none;"></i>
+        <img id="confirm-icon-img" src="" alt="icon" class="confirm-icon custom-icon" style="display: none; margin: 0 auto 15px auto;">
         <h3 id="confirm-title">Konfirmasi</h3>
         <p id="confirm-message">Apakah Anda yakin?</p>
         <div class="confirm-actions">
           <button id="btn-confirm-batal" class="btn-cancel">Batal</button>
           <button id="btn-confirm-ya" class="btn-confirm">Ya, Lanjutkan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Pesanan Saya -->
-    <div id="pesanan-saya-modal" class="modal-overlay">
-      <div class="modal-content modal-sm">
-        <span
-          class="close-btn"
-          onclick="
-            document
-              .getElementById('pesanan-saya-modal')
-              .classList.remove('open');
-            document.body.classList.remove('no-scroll');
-          "
-          >&times;</span
-        >
-        <h2>📦 Pesanan Saya</h2>
-        <div
-          id="pesanan-pembeli-list"
-          style="margin-top: 20px; max-height: 60vh; overflow-y: auto"
-        >
-          <!-- Render JS -->
         </div>
       </div>
     </div>
