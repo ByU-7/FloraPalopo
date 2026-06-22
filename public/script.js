@@ -1,4 +1,270 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // === Memeriksa Status Login Pengguna ===
+  let currentUser = null;
+
+  async function checkAuth() {
+    try {
+      const res = await fetch("/api/me");
+      if (res.ok) {
+        const data = await res.json();
+        currentUser = data.user;
+        updateAuthUI(currentUser);
+        updateCartCount();
+      } else {
+        clearLocalCart();
+      }
+    } catch (err) {
+      console.log("Belum login");
+      clearLocalCart();
+    }
+  }
+
+  function clearLocalCart() {
+    keranjang = [];
+    localStorage.removeItem("keranjang");
+    if (typeof updateCartCount === "function") updateCartCount();
+  }
+
+  function updateAuthUI(user) {
+    const authArea = document.getElementById("auth-area");
+    const authAreaMobile = document.getElementById("auth-area-mobile");
+    const footerLoginLink = document.getElementById("footer-login-link");
+    const expandGroup = document.getElementById("expand-group-nav");
+    const loginItemExpand = document.getElementById("login-item-expand");
+
+    if (user) {
+      if (expandGroup) expandGroup.classList.add("logged-in");
+      if (loginItemExpand) loginItemExpand.style.display = "none";
+
+      // Desktop Dropdown
+      if (authArea) {
+        let dashLink = '';
+        if (user.role === 'admin') {
+          dashLink = `
+            <a href="dashboard.html" class="dropdown-item">
+              <i class='bx bx-cog'></i> Dashboard Admin
+            </a>
+            <div class="dropdown-divider"></div>
+          `;
+        }
+        
+        authArea.innerHTML = `
+          <div class="profile-dropdown-wrapper" id="profile-dropdown-btn">
+            <div class="user-greeting">
+              <i class='bx bx-user-circle'></i>
+              <span>${user.nama}</span>
+              <i class='bx bx-chevron-down'></i>
+            </div>
+            
+            <div class="profile-dropdown-menu">
+              <a href="#" class="dropdown-item trigger-open-pesanan" id="dropdown-pesanan">
+                <i class='bx bx-box'></i> Pesanan Saya
+              </a>
+              <div class="dropdown-divider"></div>
+              ${dashLink}
+              <a href="#" class="dropdown-item text-danger" id="btn-logout">
+                <i class='bx bx-log-out'></i> Keluar
+              </a>
+            </div>
+          </div>
+        `;
+        
+        // Dropdown logic is now handled purely via CSS :hover in style.css
+
+        // Re-bind listeners for items inside dropdown
+        document.getElementById("btn-logout").addEventListener("click", (e) => {
+          e.preventDefault();
+          handleLogout();
+        });
+        document.getElementById("dropdown-pesanan").addEventListener("click", (e) => {
+          e.preventDefault();
+          if (typeof openPesananSidebar === "function") openPesananSidebar();
+        });
+      }
+      
+      // Mobile
+      if (authAreaMobile) {
+        let dashLinkMobile = '';
+        if (user.role === 'admin') {
+          dashLinkMobile = `<a href="dashboard.html" class="mobile-link">⚙️ Dashboard Admin</a>`;
+        }
+        authAreaMobile.innerHTML = `
+          <div style="padding: 10px 15px; background: var(--surface); border-radius: 8px; margin-bottom: 10px;">
+            <span style="font-weight: 600; font-size: 0.9rem; color: var(--primary);">👤 Halo, ${user.nama}</span>
+          </div>
+          <a href="#" class="mobile-link trigger-open-pesanan" id="mobile-pesanan-btn">📦 Pesanan Saya</a>
+          ${dashLinkMobile}
+          <a href="#" class="mobile-link" id="btn-logout-mobile" style="color: #ef4444;">🚪 Keluar</a>
+        `;
+        
+        document.getElementById("btn-logout-mobile").addEventListener("click", (e) => {
+          e.preventDefault();
+          handleLogout();
+        });
+        document.getElementById("mobile-pesanan-btn").addEventListener("click", (e) => {
+          e.preventDefault();
+          if (typeof closeMenu === "function") closeMenu();
+          setTimeout(() => { if (typeof openPesananSidebar === "function") openPesananSidebar(); }, 100);
+        });
+      }
+      
+      // Footer
+      if (footerLoginLink) {
+        if (user.role === 'admin') {
+          footerLoginLink.href = 'dashboard.html';
+          footerLoginLink.textContent = 'Dashboard Admin';
+        } else {
+          footerLoginLink.href = '#';
+          footerLoginLink.textContent = `Halo, ${user.nama}`;
+          footerLoginLink.style.cursor = 'default';
+        }
+      }
+    } else {
+      if (expandGroup) expandGroup.classList.remove("logged-in");
+      if (loginItemExpand) loginItemExpand.style.display = "inline-flex";
+      if (authArea) authArea.innerHTML = '';
+      if (authAreaMobile) {
+        authAreaMobile.innerHTML = `
+          <a href="login.html" class="mobile-link"><i class='bx bx-log-in'></i> Masuk</a>
+        `;
+      }
+      if (footerLoginLink) {
+        footerLoginLink.href = 'login.html';
+        footerLoginLink.textContent = 'Masuk';
+        footerLoginLink.style.cursor = 'pointer';
+      }
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      await fetch("/api/logout", { method: "POST" });
+      currentUser = null;
+      clearLocalCart();
+      window.location.reload();
+    } catch (err) {
+      console.error("Gagal logout");
+    }
+  }
+
+  checkAuth();
+  // === Logika Navigasi Halaman (Router) ===
+  function handleRoute() {
+    const hash = window.location.hash || "#beranda";
+    const views = document.querySelectorAll(".page-view");
+    views.forEach((view) => view.classList.remove("active"));
+
+    // Highlight nav link
+    document
+      .querySelectorAll(".nav-link, .mobile-link")
+      .forEach((link) => link.classList.remove("active-section"));
+    const activeLinkDesktop = document.querySelector(
+      `.nav-link[href="${hash}"]`,
+    );
+    if (activeLinkDesktop) activeLinkDesktop.classList.add("active-section");
+
+    if (typeof closeMenu === "function") closeMenu();
+
+    {
+      const v = document.getElementById("view-beranda");
+      if (v) v.classList.add("active");
+
+      if (hash === "#katalog") {
+        const katalogEl = document.getElementById("katalog-section");
+        if (katalogEl) katalogEl.scrollIntoView({ behavior: "smooth" });
+      } else if (hash === "#tentang") {
+        const tentangEl = document.getElementById("tentang-section");
+        if (tentangEl) tentangEl.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  }
+
+  window.addEventListener("hashchange", handleRoute);
+  setTimeout(handleRoute, 100);
+
+  // === Menampilkan Daftar Pesanan Saya ===
+  async function loadPesananSPA() {
+    const listContainer = document.getElementById("pesanan-pembeli-list-spa");
+    if (!listContainer) return;
+
+    listContainer.innerHTML =
+      '<p style="text-align:center; padding: 40px;">Memuat pesanan...</p>';
+    try {
+      const r = await fetch("/api/pesanan");
+      const allPesanan = await r.json();
+      let myOrderIds = JSON.parse(localStorage.getItem("myOrderIds") || "[]");
+      const myPesanan = allPesanan.filter((p) => myOrderIds.includes(p.id));
+
+      if (myPesanan.length === 0) {
+        listContainer.innerHTML = `
+          <div class="empty-pesanan">
+            <span style="font-size: 4rem;">🛍️</span>
+            <h3>Belum ada pesanan</h3>
+            <p>Yuk, lihat-lihat katalog kami dan temukan tanaman favoritmu!</p>
+            <button onclick="document.getElementById('pesanan-overlay').classList.remove('open'); document.body.classList.remove('no-scroll');" class="cta-btn-modern" style="display:inline-block; margin-top:20px; cursor:pointer;">Belanja Sekarang</button>
+          </div>`;
+      } else {
+        listContainer.innerHTML = myPesanan
+          .map((p) => {
+            let badgeClass = p.status === "Selesai" ? "completed" : "pending";
+            return `
+            <div class="order-card">
+              <div class="order-icon">📦</div>
+              <div class="order-details">
+                <div class="order-header-row">
+                  <h4>Pesanan #${p.id}</h4>
+                  <span class="order-date">Bulan ini</span>
+                </div>
+                <div class="order-body-row">
+                  <p class="order-product">${p.produk}</p>
+                  <p class="order-price">Rp ${p.total.toLocaleString("id-ID")}</p>
+                </div>
+              </div>
+              <div class="order-status">
+                <span class="status-badge ${badgeClass}">${p.status}</span>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
+    } catch (err) {
+      listContainer.innerHTML = "<p>Gagal memuat pesanan.</p>";
+    }
+  }
+
+  // === Pengaturan Mode Gelap/Terang (Tema) ===
+  const themeToggles = document.querySelectorAll(
+    "#theme-toggle, #theme-toggle-mobile",
+  );
+  const currentTheme = localStorage.getItem("theme");
+
+  function updateThemeButton(btn, theme) {
+    const isDark = theme === "dark";
+    
+    // Only update mobile button text, desktop uses CSS celestial animation
+    if (btn.id !== "theme-toggle") {
+      btn.innerText = isDark ? "☀️ Ganti Tema" : "🌙 Ganti Tema";
+    }
+  }
+
+  if (currentTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggles.forEach(btn => updateThemeButton(btn, "dark"));
+  }
+
+  themeToggles.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.body.classList.toggle("dark-mode");
+      const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+      localStorage.setItem("theme", theme);
+      themeToggles.forEach(b => updateThemeButton(b, theme));
+    });
+  });
+
   const katalogContainer = document.getElementById("katalog");
   const filterBtns = document.querySelectorAll(".filter-btn-modern");
   const cartCountElement = document.getElementById("cart-count");
@@ -34,10 +300,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let allTanaman = [];
   let keranjang = JSON.parse(localStorage.getItem("keranjang") || "[]");
-  let itemsToShow = 8;
+  let itemsToShow = 9;
   updateCartCount();
 
-  // === SKELETON LOADING STATE ===
+  // === Efek Pemuatan Kerangka (Skeleton Loading) ===
   function showSkeletonKatalog() {
     katalogContainer.innerHTML = "";
     for (let i = 0; i < 4; i++) {
@@ -93,13 +359,13 @@ document.addEventListener("DOMContentLoaded", () => {
     let visibleTanaman = tanaman.slice(0, itemsToShow);
 
     if (tanaman.length > itemsToShow) {
-      loadMoreContainer.style.display = "block";
+      loadMoreContainer.classList.remove("hidden");
       loadMoreBtn.onclick = () => {
-        itemsToShow += 8;
+        itemsToShow += 6;
         tampilkanKatalog(tanaman);
       };
     } else {
-      if (loadMoreContainer) loadMoreContainer.style.display = "none";
+      if (loadMoreContainer) loadMoreContainer.classList.add("hidden");
     }
 
     if (tanaman.length === 0) {
@@ -108,13 +374,23 @@ document.addEventListener("DOMContentLoaded", () => {
           <i class='bx bx-search-alt'></i>
           <h3>Tanaman Tidak Ditemukan</h3>
           <p>Coba ubah kata kunci pencarian atau filter kategori.</p>
+          <button class="btn-outline" style="margin-top: 15px;" onclick="window.resetKatalogSearch()">
+            <i class="bx bx-refresh" style="font-size: 1.2rem;"></i> Reset Pencarian
+          </button>
         </div>`;
       return;
     }
 
-    visibleTanaman.forEach((item) => {
+    const delayClasses = ["", "delay-100", "delay-200", "delay-300", "delay-400"];
+
+    visibleTanaman.forEach((item, index) => {
+      // Only animate newly added items
+      const isNewItem = itemsToShow === 9 ? true : index >= itemsToShow - 6;
+      const delayClass = isNewItem ? delayClasses[index % 5] : "";
+      const revealClasses = isNewItem ? `reveal zoom-in ${delayClass}` : "";
+      
       const card = document.createElement("div");
-      card.className = "produk-card-modern";
+      card.className = `produk-card-modern ${revealClasses}`.trim();
 
       const stokText = item.stok > 0 ? `Sisa: ${item.stok}` : "Habis";
       const stokClass = item.stok > 0 ? "stok-badge" : "stok-badge stok-habis";
@@ -130,27 +406,40 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>${item.nama}</h3>
           <div class="produk-footer-modern">
             <span class="harga">Rp ${item.harga.toLocaleString("id-ID")}</span>
-            <div class="aksi-btn">
-              <button class="icon-beli-langsung" title="Beli Langsung" ${disabled} onclick="beliLangsung('${item.nama}', ${item.harga})">
-                <img src="assets/icon-buy.png" alt="Beli" class="custom-icon-sm">
+            <div class="aksi-btn aksi-expand-group">
+              <button class="aksi-expand-item icon-tambah-keranjang" title="Tambah ke Keranjang" ${disabled} onclick="tambahKeKeranjang('${item.nama}', ${item.harga})">
+                <div class="btn-icon"><img src="assets/icon-cart.png" alt="Keranjang" class="custom-icon-sm"></div>
+                <div class="btn-text">Keranjang</div>
               </button>
-              <button class="icon-tambah-keranjang" title="Tambah ke Keranjang" ${disabled} onclick="tambahKeKeranjang('${item.nama}', ${item.harga})">
-                <img src="assets/icon-cart.png" alt="Keranjang" class="custom-icon-sm">
+              <button class="aksi-expand-item icon-beli-langsung active" title="Beli Langsung" ${disabled} onclick="beliLangsung('${item.nama}', ${item.harga})">
+                <div class="btn-icon"><img src="assets/icon-buy.png" alt="Beli" class="custom-icon-sm"></div>
+                <div class="btn-text">Beli</div>
               </button>
             </div>
           </div>
         </div>`;
       katalogContainer.appendChild(card);
     });
+    // Trigger scroll reveal for newly rendered items
+    setTimeout(reveal, 50);
   }
 
-  // === SEARCH ===
+  // === Logika Pencarian Tanaman ===
   let searchTimeout;
+  const clearSearchIndex = document.getElementById("clear-search-index");
+  
   if (searchInput) {
-    searchInput.addEventListener("input", () => {
+    searchInput.addEventListener("input", (e) => {
+      if (clearSearchIndex) {
+        if (e.target.value.trim() !== "") {
+          clearSearchIndex.classList.remove("hidden");
+        } else {
+          clearSearchIndex.classList.add("hidden");
+        }
+      }
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(() => {
-        itemsToShow = 8;
+        itemsToShow = 9;
         applyFilters();
       }, 500);
     });
@@ -163,19 +452,38 @@ document.addEventListener("DOMContentLoaded", () => {
           .scrollIntoView({ behavior: "smooth" });
       }
     });
+    
+    if (clearSearchIndex) {
+      clearSearchIndex.addEventListener("click", () => {
+        window.resetKatalogSearch();
+      });
+    }
   }
 
-  // === FILTER BUTTONS ===
+  window.resetKatalogSearch = function() {
+    if (searchInput) searchInput.value = "";
+    if (clearSearchIndex) clearSearchIndex.classList.add("hidden");
+    itemsToShow = 9;
+    
+    // Reset category filter
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    const allFilterBtn = document.querySelector(".filter-btn-modern[data-kategori='semua']");
+    if (allFilterBtn) allFilterBtn.classList.add("active");
+    
+    applyFilters();
+  };
+
+  // === Tombol Filter Kategori ===
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      itemsToShow = 8;
+      itemsToShow = 9;
       applyFilters();
     });
   });
 
-  // === PROMO & FOOTER FILTER LINKS ===
+  // === Tautan Filter dari Promo & Bagian Bawah (Footer) ===
   document.querySelectorAll("[data-filter]").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
@@ -187,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
           b.classList.add("active");
         }
       });
-      itemsToShow = 8;
+      itemsToShow = 9;
       applyFilters();
       // Smooth scroll to catalog
       setTimeout(() => {
@@ -215,12 +523,23 @@ document.addEventListener("DOMContentLoaded", () => {
     tampilkanKatalog(filtered);
   }
 
-  // === CART ===
+  // === Logika Keranjang Belanja ===
   const cartOverlay = document.getElementById("cart-overlay");
   const cartItemsContainer = document.getElementById("cart-items");
   const cartTotalPrice = document.getElementById("cart-total-price");
 
   function openCart() {
+    if (!currentUser) {
+      customConfirm(
+        "Yuk, Login Dulu! 👋",
+        "Kamu harus masuk ke akunmu untuk melihat isi keranjang belanja.",
+        "bx bx-user-circle",
+        () => { window.location.href = "login.html"; },
+        "Login Sekarang",
+        "Nanti Saja"
+      );
+      return;
+    }
     renderKeranjang();
     cartOverlay.classList.add("open");
     document.body.classList.add("no-scroll");
@@ -231,20 +550,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.remove("no-scroll");
   }
 
-  document.getElementById("open-cart").addEventListener("click", (e) => {
-    e.preventDefault();
-    openCart();
-  });
-  document.getElementById("close-cart").addEventListener("click", closeCart);
-
-  const openCartMobile = document.getElementById("open-cart-mobile");
-  if (openCartMobile) {
-    openCartMobile.addEventListener("click", (e) => {
+  document.querySelectorAll(".trigger-open-cart").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
       e.preventDefault();
-      closeMenu();
+      if (typeof closeMenu === "function") closeMenu();
       setTimeout(openCart, 100);
     });
-  }
+  });
+
+  document.getElementById("close-cart").addEventListener("click", closeCart);
 
   cartOverlay.addEventListener("click", (e) => {
     if (e.target === cartOverlay) closeCart();
@@ -254,9 +568,23 @@ document.addEventListener("DOMContentLoaded", () => {
     .getElementById("cart-checkout-btn")
     .addEventListener("click", async () => {
       if (keranjang.length === 0) {
-        showToast("🛒 Keranjang masih kosong!");
+        showToast("<i class='bx bx-cart'></i> Keranjang masih kosong!");
         return;
       }
+
+      // Cek login sebelum checkout
+      if (!currentUser) {
+        customConfirm(
+          "Sesi Berakhir 🕒",
+          "Sesi kamu telah berakhir. Yuk, login lagi untuk melanjutkan pesananmu.",
+          "bx bx-user-circle",
+          () => { window.location.href = "login.html"; },
+          "Login Sekarang",
+          "Nanti Saja"
+        );
+        return;
+      }
+
       const total = keranjang.reduce((s, i) => s + i.harga * i.qty, 0);
       const jumlah = keranjang.reduce((s, i) => s + i.qty, 0);
       const produkList = keranjang.map((i) => `${i.nama} x${i.qty}`).join(", ");
@@ -268,6 +596,13 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ produk: produkList, jumlah, total }),
         });
+
+        if (res.status === 401) {
+          showToast("<i class='bx bx-lock-alt'></i> Sesi Anda telah berakhir. Silakan login kembali.");
+          setTimeout(() => { window.location.href = "login.html"; }, 1500);
+          return;
+        }
+
         const data = await res.json();
         if (data && data.id) {
           let myOrderIds = JSON.parse(
@@ -281,7 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       showToast(
-        `✅ Pesanan berhasil dibuat! Total: Rp ${total.toLocaleString("id-ID")}`,
+        `<i class='bx bx-check-circle'></i> Pesanan berhasil dibuat! Total: Rp ${total.toLocaleString("id-ID")}`,
       );
       keranjang = [];
       simpanKeranjang();
@@ -290,14 +625,67 @@ document.addEventListener("DOMContentLoaded", () => {
       closeCart();
     });
 
-  // === CONFIRM MODAL ===
-  function customConfirm(title, message, iconClass, callback) {
+  // === Menu Samping untuk Pesanan Saya ===
+  const pesananOverlay = document.getElementById("pesanan-overlay");
+  const closePesananBtn = document.getElementById("close-pesanan");
+
+  function openPesananSidebar() {
+    if (!currentUser) {
+      customConfirm(
+        "Yuk, Login Dulu! 👋",
+        "Kamu harus masuk ke akunmu untuk melihat daftar pesanan.",
+        "bx bx-user-circle",
+        () => { window.location.href = "login.html"; },
+        "Login Sekarang",
+        "Nanti Saja"
+      );
+      return;
+    }
+    pesananOverlay.classList.add("open");
+    document.body.classList.add("no-scroll");
+    loadPesananSPA();
+  }
+
+  function closePesananSidebar() {
+    pesananOverlay.classList.remove("open");
+    document.body.classList.remove("no-scroll");
+  }
+
+  document.querySelectorAll(".trigger-open-pesanan").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (typeof closeMenu === "function") closeMenu();
+      setTimeout(openPesananSidebar, 100);
+    });
+  });
+
+  if (closePesananBtn)
+    closePesananBtn.addEventListener("click", closePesananSidebar);
+
+  if (pesananOverlay) {
+    pesananOverlay.addEventListener("click", (e) => {
+      if (e.target === pesananOverlay) closePesananSidebar();
+    });
+  }
+
+  // === Kotak Dialog Konfirmasi Kustom (Confirm Modal) ===
+  function customConfirm(title, message, iconClass, callback, confirmText = "Ya, Lanjutkan", cancelText = "Batal") {
     const modal = document.getElementById("confirm-modal");
     document.getElementById("confirm-title").textContent = title;
     document.getElementById("confirm-message").textContent = message;
 
-    const iconEl = modal.querySelector(".confirm-icon");
-    iconEl.className = "confirm-icon " + iconClass;
+    const iconBx = document.getElementById("confirm-icon-bx");
+    const iconImg = document.getElementById("confirm-icon-img");
+
+    if (iconClass.includes("assets/")) {
+      iconBx.style.display = "none";
+      iconImg.style.display = "block";
+      iconImg.src = iconClass;
+    } else {
+      iconImg.style.display = "none";
+      iconBx.style.display = "block";
+      iconBx.className = "confirm-icon " + iconClass;
+    }
 
     const btnYa = document.getElementById("btn-confirm-ya");
     const btnBatal = document.getElementById("btn-confirm-batal");
@@ -307,25 +695,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const newBtnYa = btnYa.cloneNode(true);
     const newBtnBatal = btnBatal.cloneNode(true);
+    
+    newBtnYa.textContent = confirmText;
+    newBtnBatal.textContent = cancelText;
+
     btnYa.parentNode.replaceChild(newBtnYa, btnYa);
     btnBatal.parentNode.replaceChild(newBtnBatal, btnBatal);
 
     newBtnYa.onclick = () => {
       modal.classList.remove("open");
-      document.body.classList.remove("no-scroll");
       callback();
+      // Remove no-scroll ONLY if detail-modal is NOT open
+      if (!document.getElementById("detail-modal").classList.contains("open")) {
+        document.body.classList.remove("no-scroll");
+      }
     };
     newBtnBatal.onclick = () => {
       modal.classList.remove("open");
-      document.body.classList.remove("no-scroll");
+      if (!document.getElementById("detail-modal").classList.contains("open")) {
+        document.body.classList.remove("no-scroll");
+      }
     };
   }
 
   window.tambahKeKeranjang = function (nama, harga, qty = 1) {
+    if (!currentUser) {
+      customConfirm(
+        "Belum Login, nih! 👋",
+        "Yuk, login dulu ke akunmu biar bisa mulai berbelanja tanaman favoritmu.",
+        "bx bx-user-circle",
+        () => { window.location.href = "login.html"; },
+        "Login Sekarang",
+        "Nanti Saja"
+      );
+      return;
+    }
     customConfirm(
       "Tambah ke Keranjang",
       `Tambahkan ${nama} (x${qty}) seharga Rp ${(harga * qty).toLocaleString("id-ID")} ke keranjang Anda?`,
-      "bx bx-cart-add",
+      "assets/icon-cart.png",
       () => {
         const existing = keranjang.find((i) => i.nama === nama);
         if (existing) {
@@ -335,17 +743,30 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         simpanKeranjang();
         updateCartCount();
-        showToast(`✓ ${nama} ditambahkan ke keranjang`);
-      },
+        tutupModal();
+        showToast(`<i class='bx bx-check'></i> ${qty}x ${nama} ditambahkan ke keranjang`);
+      }
     );
   };
 
   window.beliLangsung = function (nama, harga, qty = 1) {
+    if (!currentUser) {
+      customConfirm(
+        "Belum Login, nih! 👋",
+        "Yuk, login dulu ke akunmu biar bisa mulai berbelanja tanaman favoritmu.",
+        "bx bx-user-circle",
+        () => { window.location.href = "login.html"; },
+        "Login Sekarang",
+        "Nanti Saja"
+      );
+      return;
+    }
+    
     const totalHarga = harga * qty;
     customConfirm(
       "Beli Langsung",
       `Lanjutkan pembelian untuk ${nama} (x${qty}) seharga Rp ${totalHarga.toLocaleString("id-ID")}?`,
-      "bx bx-bolt-circle",
+      "assets/icon-buy.png",
       async () => {
         try {
           const res = await fetch("/api/pesanan", {
@@ -360,18 +781,19 @@ document.addEventListener("DOMContentLoaded", () => {
           const data = await res.json();
           if (data && data.id) {
             let myOrderIds = JSON.parse(
-              localStorage.getItem("myOrderIds") || "[]",
+              localStorage.getItem("myOrderIds") || "[]"
             );
             myOrderIds.push(data.id);
             localStorage.setItem("myOrderIds", JSON.stringify(myOrderIds));
           }
+          tutupModal();
+          showToast(`<i class='bx bx-check-circle'></i> Berhasil membeli ${qty}x ${nama} seharga Rp ${totalHarga.toLocaleString("id-ID")}`);
         } catch (err) {
           console.error("Gagal mengirim pesanan:", err);
+          tutupModal();
+          showToast("<i class='bx bx-x-circle'></i> Gagal memproses pesanan.");
         }
-        showToast(
-          `⚡ Berhasil membeli ${nama} seharga Rp ${totalHarga.toLocaleString("id-ID")}`,
-        );
-      },
+      }
     );
   };
 
@@ -394,7 +816,14 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("keranjang", JSON.stringify(keranjang));
   }
   function updateCartCount() {
-    cartCountElement.textContent = keranjang.reduce((s, i) => s + i.qty, 0);
+    if (!cartCountElement) return;
+    if (!currentUser) {
+      cartCountElement.style.display = "none";
+      return;
+    }
+    const qty = keranjang.reduce((s, i) => s + i.qty, 0);
+    cartCountElement.textContent = qty;
+    cartCountElement.style.display = "inline-flex"; // badge typically uses inline-flex or flex
   }
 
   function renderKeranjang() {
@@ -427,14 +856,13 @@ document.addEventListener("DOMContentLoaded", () => {
     cartTotalPrice.textContent = `Rp ${total.toLocaleString("id-ID")}`;
   }
 
-  // === PRODUCT DETAIL MODAL (with full-size image) ===
+  // === Jendela Detail Produk (Modal) ===
   window.bukaModal = function (id) {
     const item = allTanaman.find((t) => t.id === id);
     if (!item) return;
 
     const modalImg = document.getElementById("modal-img");
     modalImg.src = item.gambar;
-    // Let image show at its natural size (up to max-width)
     modalImg.style.width = "auto";
     modalImg.style.height = "auto";
 
@@ -479,13 +907,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (item.stok > 0) {
       btnBeli.innerHTML =
-        '<img src="assets/icon-cart.png" class="custom-icon-sm" alt="cart"> Tambah ke Keranjang';
+        '<img src="assets/icon-cart.png" class="custom-icon-sm" alt="cart" style="margin-right: 5px;"> Tambah ke Keranjang';
       btnBeli.disabled = false;
       btnBeli.onclick = () =>
         tambahKeKeranjang(item.nama, item.harga, currentModalQty);
 
       btnLangsung.innerHTML =
-        '<img src="assets/icon-buy.png" class="custom-icon-sm" alt="buy"> Beli Langsung';
+        '<img src="assets/icon-buy.png" class="custom-icon-sm" alt="buy" style="margin-right: 5px;"> Beli Langsung';
       btnLangsung.disabled = false;
       btnLangsung.onclick = () =>
         beliLangsung(item.nama, item.harga, currentModalQty);
@@ -511,7 +939,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.id === "detail-modal") tutupModal();
   });
 
-  // === MODAL SETUP ===
+  // === Pengaturan Buka/Tutup Jendela Modal ===
   function setupModalToggle(openBtnIds, modalId) {
     const modal = document.getElementById(modalId);
     openBtnIds.forEach((id) => {
@@ -540,34 +968,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  setupModalToggle(
-    ["nav-tentang-desktop", "nav-tentang-mobile"],
-    "tentang-modal",
-  );
-  setupModalToggle(
-    ["nav-pengaturan-desktop", "nav-pengaturan-mobile"],
-    "pengaturan-modal",
-  );
-
-  // === DARK MODE ===
-  const darkToggle = document.getElementById("dark-mode-toggle");
-  if (localStorage.getItem("darkMode") === "true") {
-    document.body.classList.add("dark-mode");
-    darkToggle.checked = true;
-  }
-  darkToggle.addEventListener("change", () => {
-    document.body.classList.toggle("dark-mode");
-    localStorage.setItem(
-      "darkMode",
-      document.body.classList.contains("dark-mode"),
-    );
-  });
-
-  // === TOAST ===
+  // === Pesan Notifikasi Singkat (Toast) ===
   function showToast(msg) {
     const t = document.createElement("div");
     t.className = "toast";
-    t.textContent = msg;
+    t.innerHTML = msg;
     document.body.appendChild(t);
     setTimeout(() => {
       t.style.opacity = "0";
@@ -576,55 +981,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2500);
   }
 
-  // === PESANAN SAYA MODAL ===
-  const pesananModal = document.getElementById("pesanan-saya-modal");
-  document
-    .querySelectorAll("#nav-pesanan-pembeli, #nav-pesanan-pembeli-mobile")
-    .forEach((el) => {
-      if (el) {
-        el.addEventListener("click", async (e) => {
-          e.preventDefault();
-          closeMenu();
-          pesananModal.classList.add("open");
-          document.body.classList.add("no-scroll");
-
-          const listContainer = document.getElementById("pesanan-pembeli-list");
-          listContainer.innerHTML = "<p>Memuat pesanan...</p>";
-
-          try {
-            const r = await fetch("/api/pesanan");
-            const allPesanan = await r.json();
-            let myOrderIds = JSON.parse(
-              localStorage.getItem("myOrderIds") || "[]",
-            );
-            const myPesanan = allPesanan.filter((p) =>
-              myOrderIds.includes(p.id),
-            );
-
-            if (myPesanan.length === 0) {
-              listContainer.innerHTML = "<p>Belum ada pesanan.</p>";
-            } else {
-              listContainer.innerHTML = myPesanan
-                .map(
-                  (p) => `
-              <div class="pesanan-card">
-                <h4 style="margin-bottom:8px;">Pesanan #${p.id}</h4>
-                <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:4px;"><strong>Produk:</strong> ${p.produk}</p>
-                <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:4px;"><strong>Total:</strong> Rp ${p.total.toLocaleString("id-ID")}</p>
-                <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:0;"><strong>Status:</strong> ${p.status}</p>
-              </div>
-            `,
-                )
-                .join("");
-            }
-          } catch (err) {
-            listContainer.innerHTML = "<p>Gagal memuat pesanan.</p>";
-          }
-        });
-      }
-    });
-
-  // === SCROLL REVEAL ANIMATION ===
+  // === Animasi Muncul Saat Menggulir Layar (Scroll Reveal) ===
   function reveal() {
     var reveals = document.querySelectorAll(".reveal");
     for (var i = 0; i < reveals.length; i++) {
@@ -637,21 +994,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // === SCROLL SPY NAV ===
-  const sections = [
-    {
-      id: "beranda",
-      element: document.querySelector(".hero"),
-      link: document.querySelector('.nav-link[href="#"]'),
-    },
-    {
-      id: "katalog",
-      element: document.getElementById("katalog-section"),
-      link: document.querySelector('.nav-link[href="#katalog-section"]'),
-    },
-  ];
-
+  // === Indikator Menu Aktif Saat Menggulir Layar (Scroll Spy) ===
   function scrollSpy() {
+    const berandaView = document.getElementById("view-beranda");
+    if (!berandaView || !berandaView.classList.contains("active")) return;
+
+    const sections = [
+      {
+        id: "beranda",
+        element: document.querySelector(".hero-modern"),
+        link: document.querySelector('.nav-link[href="#beranda"]'),
+      },
+      {
+        id: "katalog",
+        element: document.getElementById("katalog-section"),
+        link: document.querySelector('.nav-link[href="#katalog"]'),
+      },
+      {
+        id: "tentang",
+        element: document.getElementById("tentang-section"),
+        link: document.querySelector('.nav-link[href="#tentang"]'),
+      },
+    ];
+
     let current = "";
     const scrollY = window.pageYOffset;
 
@@ -687,4 +1052,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", reveal);
   reveal(); // Trigger on load
+
+  // === Animasi Angka Statistik ===
+  const statsNodes = document.querySelectorAll(".stat-number");
+  let statsAnimated = false;
+
+  const animateStats = () => {
+    statsNodes.forEach((stat) => {
+      const target = +stat.getAttribute("data-target");
+      if (!target) return;
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          stat.innerText = Math.ceil(current).toLocaleString("en-US") + "+";
+          requestAnimationFrame(updateCounter);
+        } else {
+          stat.innerText = target.toLocaleString("en-US") + "+";
+        }
+      };
+      updateCounter();
+    });
+  };
+
+  const statsWrapper = document.querySelector(".floating-stats-wrapper");
+  if (statsWrapper) {
+    const statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !statsAnimated) {
+          animateStats();
+          statsAnimated = true;
+        }
+      },
+      { threshold: 0.5 },
+    );
+    statsObserver.observe(statsWrapper);
+  }
 });
